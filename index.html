@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0D0C0A">
+<title>Pizzeria Picasso – Parma</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   VARIABLES & RESET
+══════════════════════════════════════ */
+:root{
+  --orange:#E8521A; --orange-light:#FF7A45;
+  --black:#0D0C0A;  --dark:#141210;
+  --card:#1C1A17;   --card2:#222018;
+  --warm:#F5EDD8;   --cream:#FDF8EE;
+  --text:#B8AE98;   --muted:#6A6255;
+  --gold:#C9A84C;   --green:#00CC99; --red:#FF3B30;
+  --nav-h:64px;
+  --bottom-h:70px;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+  --radius:14px;
+  --gap:1rem;
+  --sidebar:240px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  background:var(--black);color:var(--warm);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;overflow-x:hidden;
+  overscroll-behavior-y:contain;
+}
+
+/* ══════════════════════════════════════
+   LAYOUT — MOBILE FIRST
+══════════════════════════════════════ */
+/* Mobile: top bar + bottom tabs + full-width pages */
+body{padding-bottom:calc(var(--bottom-h) + var(--safe-b));}
+
+/* Desktop: left sidebar nav, no bottom bar */
+@media(min-width:900px){
+  body{padding-bottom:0;padding-left:var(--sidebar);}
+}
+
+/* ══════════════════════════════════════
+   TOP BAR (mobile only)
+══════════════════════════════════════ */
+.top-bar{
+  position:fixed;top:0;left:0;right:0;z-index:400;
+  height:calc(var(--nav-h) + var(--safe-t));
+  padding-top:var(--safe-t);
+  padding-left:calc(1rem + var(--safe-l));
+  padding-right:calc(1rem + var(--safe-r));
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(13,12,10,0.96);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(232,82,26,0.14);
+}
+.top-logo{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;font-style:italic;color:var(--warm);letter-spacing:-.02em;}
+.top-logo span{color:var(--orange);}
+.top-badge{display:flex;align-items:center;gap:.35rem;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);padding:.32rem .8rem;border-radius:20px;font-size:.82rem;font-weight:600;color:var(--gold);}
+@media(min-width:900px){.top-bar{display:none;}}
+
+/* ══════════════════════════════════════
+   BOTTOM TAB BAR (mobile only)
+══════════════════════════════════════ */
+.tab-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:400;
+  height:calc(var(--bottom-h) + var(--safe-b));
+  padding-bottom:var(--safe-b);
+  display:grid;grid-template-columns:repeat(6,1fr);
+  background:rgba(13,12,10,0.98);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.tab-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.2rem;cursor:pointer;border:none;background:none;
+  color:var(--muted);min-height:44px;
+  padding:.4rem .1rem;position:relative;
+  transition:color .18s;-webkit-appearance:none;
+}
+.tab-item:active{opacity:.7;}
+.tab-item.active{color:var(--orange);}
+.tab-item.active::before{content:'';position:absolute;top:0;left:18%;right:18%;height:2.5px;background:var(--orange);border-radius:0 0 3px 3px;}
+.tab-icon{font-size:1.4rem;line-height:1;pointer-events:none;}
+.tab-label{font-size:.57rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;pointer-events:none;}
+.tab-item.tab-order{background:var(--orange);color:#fff;border-radius:14px;margin:7px 4px;box-shadow:0 4px 18px rgba(232,82,26,.45);}
+.tab-item.tab-order:active{background:var(--orange-light);opacity:1;}
+.tab-item.tab-order.active::before{display:none;}
+.tab-item.tab-order .tab-label{color:#fff;}
+@media(min-width:900px){.tab-bar{display:none;}}
+
+/* ══════════════════════════════════════
+   SIDEBAR NAV (desktop only)
+══════════════════════════════════════ */
+.sidebar{display:none;}
+@media(min-width:900px){
+  .sidebar{
+    display:flex;flex-direction:column;
+    position:fixed;top:0;left:0;bottom:0;
+    width:var(--sidebar);z-index:400;
+    background:rgba(13,12,10,0.97);
+    backdrop-filter:blur(24px);
+    border-right:1px solid rgba(232,82,26,0.12);
+    padding:2rem 1.2rem 2rem;
+    gap:0;
+  }
+  .sb-logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.5rem;font-weight:900;font-style:italic;
+    color:var(--warm);letter-spacing:-.02em;
+    margin-bottom:.3rem;
+  }
+  .sb-logo span{color:var(--orange);}
+  .sb-sub{font-size:.72rem;color:var(--muted);margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.06);}
+  .sb-nav{display:flex;flex-direction:column;gap:.3rem;flex:1;}
+  .sb-item{
+    display:flex;align-items:center;gap:.85rem;
+    padding:.85rem 1rem;border-radius:12px;
+    cursor:pointer;border:none;background:none;
+    color:var(--muted);font-size:.9rem;font-weight:500;
+    text-align:left;width:100%;
+    transition:all .18s;
+  }
+  .sb-item:hover{background:rgba(255,255,255,.05);color:var(--warm);}
+  .sb-item.active{background:rgba(232,82,26,.12);color:var(--orange);font-weight:600;}
+  .sb-item.active .sb-icon{transform:none;}
+  .sb-icon{font-size:1.2rem;flex-shrink:0;width:24px;text-align:center;}
+  .sb-order{
+    background:var(--orange) !important;color:#fff !important;
+    font-weight:700 !important;
+    box-shadow:0 4px 18px rgba(232,82,26,.35);
+    margin-top:.5rem;
+  }
+  .sb-order:hover{background:var(--orange-light) !important;}
+  .sb-footer{
+    margin-top:auto;padding-top:1.5rem;
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+  .sb-badge{display:flex;align-items:center;gap:.4rem;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.2);padding:.4rem .8rem;border-radius:10px;font-size:.8rem;font-weight:600;color:var(--gold);}
+  .sb-addr{font-size:.75rem;color:var(--muted);margin-top:.7rem;line-height:1.5;}
+}
+
+/* ══════════════════════════════════════
+   PAGES
+══════════════════════════════════════ */
+.page{
+  display:none;
+  padding-top:calc(var(--nav-h) + var(--safe-t));
+  min-height:100vh;
+  animation:pgIn .22s ease both;
+}
+.page.active{display:block;}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* Desktop: no top padding needed, sidebar handles nav */
+@media(min-width:900px){
+  .page{padding-top:0;}
+}
+
+/* ══════════════════════════════════════
+   CONTENT WRAPPERS
+══════════════════════════════════════ */
+.pw{max-width:680px;margin:0 auto;padding:0 1rem;}
+@media(min-width:900px){
+  .pw{max-width:100%;margin:0;padding:0 2.5rem;}
+}
+
+/* ══════════════════════════════════════
+   PAGE HERO — shared across all pages
+══════════════════════════════════════ */
+.page-hero{
+  position:relative;overflow:hidden;
+  min-height:280px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:#0A0604;
+}
+@media(min-width:900px){.page-hero{min-height:380px;}}
+.page-hero-photo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 50%;
+  display:block;transform:scale(1.06);
+  transition:transform 8s ease,opacity .7s ease;opacity:0;
+}
+.page-hero-photo.ready{opacity:1;transform:scale(1.0);}
+.page-hero-overlay{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(to bottom,rgba(5,2,1,.65) 0%,rgba(5,2,1,.12) 35%,rgba(5,2,1,.12) 55%,rgba(5,2,1,.95) 100%),
+    radial-gradient(ellipse 120% 90% at 50% 55%,transparent 20%,rgba(3,1,0,.45) 100%);
+}
+.page-hero-overlay::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,rgba(13,12,10,1),transparent);}
+.page-hero-content{
+  position:relative;z-index:2;
+  padding:2rem 1.2rem 2.5rem;
+}
+@media(min-width:900px){.page-hero-content{padding:3rem 2.5rem 3rem;}}
+.hero{
+  position:relative;overflow:hidden;
+  min-height:520px;
+  display:flex;flex-direction:column;
+  background:#0A0604;
+}
+@media(min-width:900px){.hero{min-height:100vh;}}
+.hero-photo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 50%;
+  display:block;transform:scale(1.06);
+  transition:transform 8s ease,opacity .7s ease;opacity:0;
+}
+.hero-photo.ready{opacity:1;transform:scale(1.0);}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(to bottom,rgba(5,2,1,.82) 0%,rgba(5,2,1,.15) 30%,rgba(5,2,1,.15) 60%,rgba(5,2,1,.92) 100%),
+    radial-gradient(ellipse 120% 90% at 50% 55%,transparent 20%,rgba(3,1,0,.5) 100%);
+}
+.hero-overlay::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(to top,rgba(60,20,5,.5),transparent);}
+.hero-content{
+  position:relative;z-index:2;
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:3rem 1.2rem 3rem;text-align:center;
+}
+@media(min-width:900px){
+  .hero-content{padding:5rem 3rem;align-items:flex-start;text-align:left;}
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(0,204,153,.12);border:1px solid rgba(0,204,153,.28);
+  backdrop-filter:blur(8px);padding:.42rem 1.1rem;border-radius:20px;
+  font-size:.85rem;font-weight:600;color:var(--green);margin-bottom:1.3rem;
+}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink 1.6s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,8vw,5rem);
+  font-weight:900;line-height:.98;letter-spacing:-.03em;
+  color:#fff;margin-bottom:.9rem;
+  text-shadow:0 2px 28px rgba(0,0,0,1),0 4px 56px rgba(0,0,0,.9);
+}
+.hero-title em{color:var(--orange);font-style:italic;display:block;}
+.hero-sub{
+  font-size:clamp(.92rem,1.5vw,1.15rem);color:rgba(245,237,216,.9);line-height:1.65;
+  max-width:360px;margin:0 auto 2.2rem;
+  text-shadow:0 1px 10px rgba(0,0,0,1);
+}
+@media(min-width:900px){.hero-sub{margin:0 0 2.5rem;}}
+.hero-btns{display:flex;flex-direction:column;gap:.8rem;width:100%;max-width:340px;margin:0 auto;}
+@media(min-width:900px){.hero-btns{flex-direction:row;max-width:none;margin:0;}}
+.btn-order{
+  display:flex;align-items:center;justify-content:center;gap:.7rem;
+  background:var(--orange);color:#fff;
+  padding:1.1rem 1.8rem;border-radius:14px;
+  font-size:1rem;font-weight:700;letter-spacing:.02em;
+  border:none;cursor:pointer;text-decoration:none;
+  box-shadow:0 6px 28px rgba(232,82,26,.4);
+  min-height:52px;-webkit-appearance:none;
+  transition:background .18s,transform .14s;
+  white-space:nowrap;
+}
+.btn-order:hover{background:var(--orange-light);transform:translateY(-2px);}
+.btn-order:active{background:var(--orange-light);transform:scale(.97);}
+.btn-call{
+  display:flex;align-items:center;justify-content:center;gap:.7rem;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(10px);
+  color:#fff;padding:1rem 1.8rem;border-radius:14px;
+  font-size:1rem;font-weight:600;text-decoration:none;
+  border:1.5px solid rgba(255,255,255,.22);
+  min-height:52px;white-space:nowrap;
+  transition:background .18s,border-color .18s;
+}
+.btn-call:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);}
+.btn-call:active{background:rgba(255,255,255,.18);}
+.photo-credit{position:absolute;bottom:.5rem;right:.7rem;z-index:3;font-size:.6rem;color:rgba(255,255,255,.2);}
+
+/* ══════════════════════════════════════
+   HOME CONTENT BELOW HERO
+══════════════════════════════════════ */
+.home-body{padding:1.5rem 1rem 1rem;}
+@media(min-width:900px){
+  .home-body{padding:2.5rem 2.5rem 1.5rem;}
+  .home-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1.5rem;align-items:start;}
+}
+
+/* Stats row */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1.2rem;}
+@media(min-width:900px){.stats-row{gap:1rem;}}
+.stat-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:1rem .8rem;text-align:center;}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--orange);line-height:1;}
+.stat-l{font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-top:.28rem;}
+
+/* Phone banner */
+.phone-banner{
+  background:linear-gradient(135deg,rgba(232,82,26,.18),rgba(232,82,26,.05));
+  border:1.5px solid rgba(232,82,26,.3);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;margin-bottom:1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+}
+.pb-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:.2rem;}
+.pb-num{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:var(--cream);}
+.pb-sub{font-size:.75rem;color:var(--muted);margin-top:.1rem;}
+.pb-btn{
+  flex-shrink:0;background:var(--orange);color:#fff;
+  padding:.7rem 1.1rem;border-radius:10px;
+  font-size:.9rem;font-weight:700;text-decoration:none;
+  white-space:nowrap;min-height:44px;display:flex;align-items:center;
+  transition:background .16s;
+}
+.pb-btn:hover{background:var(--orange-light);}
+.pb-btn:active{background:var(--orange-light);}
+
+/* Info strip */
+.info-strip{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem;}
+.ir{display:flex;align-items:center;gap:.9rem;padding:.95rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.05);min-height:54px;}
+.ir:last-child{border-bottom:none;}
+.ir:hover{background:rgba(255,255,255,.02);}
+.ir-icon{font-size:1.2rem;flex-shrink:0;width:26px;text-align:center;}
+.ir-label{font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
+.ir-value{font-size:.93rem;color:var(--warm);font-weight:500;margin-top:.08rem;line-height:1.3;}
+.ir-arrow{color:var(--muted);font-size:1rem;flex-shrink:0;}
+.tag-open{color:var(--green);font-weight:600;}
+
+/* Delivery shortcut cards */
+.dl-wrap{margin-bottom:1rem;}
+.dl-label{font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem;}
+.dl-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07);}
+.dl-card{
+  display:flex;align-items:center;gap:.9rem;
+  background:var(--card);border:1.5px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:1rem 1.1rem;margin-bottom:.7rem;
+  text-decoration:none;min-height:70px;
+  transition:all .18s;
+}
+.dl-card:hover{border-color:rgba(232,82,26,.4);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.dl-card:active{background:#201e1a;}
+.dl-logo{width:50px;height:50px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.odc-logo{width:52px;height:52px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.dl-info{flex:1;min-width:0;}
+.dl-name{font-size:1rem;font-weight:700;color:var(--cream);}
+.dl-desc{font-size:.8rem;color:var(--muted);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dl-cta{padding:.55rem .95rem;border-radius:8px;font-size:.82rem;font-weight:700;flex-shrink:0;color:#fff;min-height:36px;display:flex;align-items:center;white-space:nowrap;}
+.dc-dr .dl-cta{background:#00CC99;}
+.dc-je .dl-cta{background:#FF6500;}
+
+/* ══════════════════════════════════════
+   PAGE HEADER (inside page-hero)
+══════════════════════════════════════ */
+.ph{padding:0;}
+.ph h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.9);}
+.ph h1 em{color:var(--orange);font-style:italic;}
+.ph p{font-size:.95rem;color:rgba(245,237,216,.85);margin-top:.5rem;line-height:1.55;text-shadow:0 1px 8px rgba(0,0,0,.9);max-width:480px;}
+
+/* ══════════════════════════════════════
+   MENU PAGE
+══════════════════════════════════════ */
+.cat-row{
+  display:flex;gap:.5rem;padding:.9rem 1rem 1rem;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+@media(min-width:900px){.cat-row{padding:.9rem 2.5rem 1.4rem;flex-wrap:wrap;overflow-x:visible;}}
+.cat-row::-webkit-scrollbar{display:none;}
+.cat-pill{
+  flex-shrink:0;padding:.52rem 1.1rem;border-radius:20px;
+  font-size:.82rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+  border:1.5px solid rgba(255,255,255,.1);background:transparent;color:var(--text);
+  cursor:pointer;white-space:nowrap;min-height:40px;display:flex;align-items:center;
+  transition:all .16s;-webkit-appearance:none;
+}
+.cat-pill:hover{border-color:rgba(232,82,26,.3);color:var(--warm);}
+.cat-pill:active{opacity:.7;}
+.cat-pill.active{background:var(--orange);color:#fff;border-color:var(--orange);}
+
+.menu-list{padding:0 1rem 1rem;}
+@media(min-width:900px){
+  .menu-list{padding:0 2.5rem 2rem;}
+  .menu-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;}
+}
+.msec{margin-bottom:1.8rem;}
+.msec-title{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:.85rem;padding:.25rem 0;border-bottom:1px solid rgba(232,82,26,.2);}
+.mitem{
+  display:flex;align-items:center;gap:.9rem;
+  background:var(--card);border:1px solid rgba(255,255,255,.05);
+  border-radius:12px;padding:.95rem;margin-bottom:.7rem;min-height:74px;
+  transition:all .16s;cursor:default;
+}
+.mitem:hover{border-color:rgba(232,82,26,.25);transform:translateY(-1px);}
+.mitem:active{background:#201e1a;}
+.memoji{width:52px;height:52px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,#1e1c18,#252220);display:flex;align-items:center;justify-content:center;font-size:1.7rem;}
+.minfo{flex:1;min-width:0;}
+.mnrow{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;}
+.mn{font-size:.95rem;font-weight:700;color:var(--cream);}
+.mbadge{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--orange);color:#fff;padding:.14rem .44rem;border-radius:4px;flex-shrink:0;}
+.md{font-size:.82rem;color:var(--muted);margin-top:.16rem;line-height:1.4;}
+.mprice{font-family:'Playfair Display',serif;font-size:1.08rem;font-weight:900;color:var(--orange);flex-shrink:0;}
+
+/* ══════════════════════════════════════
+   ORDER PAGE
+══════════════════════════════════════ */
+.ord-hero{padding:0;}
+.ord-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;color:#fff;letter-spacing:-.02em;text-shadow:0 2px 20px rgba(0,0,0,.9);}
+.ord-hero h1 em{color:var(--orange);font-style:italic;}
+.ord-hero p{font-size:.95rem;color:rgba(245,237,216,.85);line-height:1.6;margin-top:.5rem;text-shadow:0 1px 8px rgba(0,0,0,.9);max-width:480px;}
+@media(min-width:900px){
+  .ord-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:0 2.5rem 2rem;align-items:start;}
+}
+.ord-sec{padding:1.2rem 1rem 2rem;}
+@media(min-width:900px){.ord-sec{padding:1.5rem 0 0;}}
+.ord-label{font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.85rem;padding-top:.4rem;display:flex;align-items:center;gap:.7rem;}
+.ord-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07);}
+
+/* Phone card */
+.phone-card{
+  background:linear-gradient(135deg,rgba(232,82,26,.16),rgba(232,82,26,.04));
+  border:2px solid rgba(232,82,26,.35);border-radius:18px;
+  padding:1.8rem 1.4rem;margin-bottom:1rem;text-align:center;
+}
+.pc-icon{font-size:2.8rem;margin-bottom:.6rem;}
+.pc-label{font-size:.78rem;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--orange);margin-bottom:.35rem;}
+.pc-num{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,4vw,2.2rem);font-weight:900;color:var(--cream);letter-spacing:.02em;line-height:1;margin-bottom:.45rem;}
+.pc-sub{font-size:.88rem;color:var(--text);margin-bottom:1.3rem;line-height:1.5;}
+.pc-btn{
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+  background:var(--orange);color:#fff;padding:1.1rem;border-radius:12px;
+  font-size:1.05rem;font-weight:700;text-decoration:none;width:100%;
+  box-shadow:0 6px 24px rgba(232,82,26,.35);min-height:52px;
+  transition:background .16s,transform .14s;-webkit-appearance:none;
+}
+.pc-btn:hover{background:var(--orange-light);transform:translateY(-2px);}
+.pc-btn:active{background:var(--orange-light);}
+
+/* Delivery cards */
+.odc{
+  display:flex;align-items:center;gap:.9rem;
+  background:var(--card);border:1.5px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:1.1rem;margin-bottom:.8rem;
+  text-decoration:none;min-height:72px;
+  transition:all .18s;
+}
+.odc:hover{border-color:rgba(232,82,26,.4);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.odc:active{background:#201e1a;}
+.odc-dr .odc-logo{background:#00CC99;}
+.odc-je .odc-logo{background:#FF6500;}
+.odc-info{flex:1;min-width:0;}
+.odc-name{font-size:1rem;font-weight:700;color:var(--cream);}
+.odc-desc{font-size:.8rem;color:var(--muted);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.odc-cta{padding:.58rem 1rem;border-radius:8px;font-size:.83rem;font-weight:700;flex-shrink:0;color:#fff;min-height:36px;display:flex;align-items:center;white-space:nowrap;}
+.odc-dr .odc-cta{background:#00CC99;}
+.odc-je .odc-cta{background:#FF6500;}
+
+/* Hours card */
+.icard{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;margin-bottom:1rem;}
+.icard-head{padding:1rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:.75rem;}
+.icard-icon{font-size:1.3rem;}
+.icard-title{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.04);min-height:48px;}
+.irow:last-child{border-bottom:none;}
+.irow-l{font-size:.92rem;color:var(--muted);}
+.irow-r{font-size:.92rem;font-weight:600;color:var(--warm);text-align:right;}
+.irow-r.open{color:var(--green);}
+
+/* ══════════════════════════════════════
+   REVIEWS PAGE
+══════════════════════════════════════ */
+.rat-hero{padding:0;display:flex;align-items:center;gap:1.2rem;}
+.rat-score{font-family:'Playfair Display',serif;font-size:4.2rem;font-weight:900;color:var(--orange);line-height:1;text-shadow:0 2px 16px rgba(0,0,0,.8);}
+.rat-right h2{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:.2rem;text-shadow:0 1px 8px rgba(0,0,0,.9);}
+.rat-stars{font-size:1.2rem;color:var(--gold);letter-spacing:.08em;}
+.rat-count{font-size:.82rem;color:rgba(245,237,216,.8);margin-top:.2rem;text-shadow:0 1px 6px rgba(0,0,0,.8);}
+.tags-row{display:flex;gap:.4rem;flex-wrap:wrap;padding:1rem 1rem 1rem;}
+@media(min-width:900px){.tags-row{padding:1.2rem 2.5rem 1.5rem;}}
+.rtag{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:.32rem .85rem;font-size:.76rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.reviews-wrap{padding:0 1rem 1rem;}
+@media(min-width:900px){
+  .reviews-wrap{padding:0 2.5rem 2rem;}
+  .reviews-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+}
+.rcard{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:1.2rem;margin-bottom:.85rem;transition:border-color .18s;}
+@media(min-width:900px){.rcard{margin-bottom:0;}}
+.rcard:hover{border-color:rgba(232,82,26,.2);}
+.rc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem;gap:.5rem;}
+.rc-author{font-size:.92rem;font-weight:700;color:var(--cream);}
+.rc-stars{font-size:.88rem;color:var(--gold);flex-shrink:0;}
+.rc-text{font-size:.92rem;color:var(--text);line-height:1.62;}
+
+/* ══════════════════════════════════════
+   INFO PAGE
+══════════════════════════════════════ */
+.ip{padding:1.2rem 1rem 2rem;}
+@media(min-width:900px){
+  .ip{padding:1.5rem 2.5rem 2rem;}
+  .info-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:start;}
+}
+.map-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;margin-bottom:1rem;}
+.map-inner{height:200px;background:linear-gradient(135deg,#1a1815,#201d18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;position:relative;}
+@media(min-width:900px){.map-inner{height:260px;}}
+.map-inner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(232,82,26,.07) 0%,transparent 70%);}
+.map-emoji{font-size:2.8rem;position:relative;z-index:1;}
+.map-addr{font-size:.93rem;color:var(--text);text-align:center;position:relative;z-index:1;padding:0 1rem;line-height:1.4;}
+.map-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:1rem 1.1rem;background:rgba(232,82,26,.1);color:var(--orange);font-size:.93rem;font-weight:700;text-decoration:none;border-top:1px solid rgba(232,82,26,.2);min-height:50px;transition:background .16s;}
+.map-btn:hover{background:rgba(232,82,26,.18);}
+.map-btn:active{background:rgba(232,82,26,.22);}
+.soc-row{display:flex;gap:.7rem;margin-bottom:1rem;}
+.soc-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:.45rem;
+  background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;
+  padding:1rem .6rem;text-decoration:none;color:var(--text);
+  font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;
+  min-height:80px;justify-content:center;transition:all .18s;
+}
+.soc-btn:hover{border-color:rgba(232,82,26,.35);color:var(--warm);transform:translateY(-2px);}
+.soc-btn:active{background:#201e1a;}
+.soc-btn span{font-size:1.6rem;}
+
+/* ══════════════════════════════════════
+   SHARED / UTILS
+══════════════════════════════════════ */
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(232,82,26,.2),transparent);margin:.9rem 1rem;}
+@media(min-width:900px){.divider{margin:.9rem 2.5rem;}}
+.reveal{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ══════════════════════════════════════
+   STORIA PAGE
+══════════════════════════════════════ */
+.storia-body{padding:1.5rem 1rem 2rem;}
+@media(min-width:900px){
+  .storia-body{padding:2rem 2.5rem 3rem;}
+  .storia-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+}
+.storia-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;display:flex;align-items:center;gap:.6rem;}
+.storia-eyebrow::before{content:'';width:24px;height:1.5px;background:var(--orange);flex-shrink:0;}
+.storia-h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:-.02em;color:var(--cream);line-height:1.05;margin-bottom:1.4rem;}
+.storia-h2 em{color:var(--orange);font-style:italic;display:block;}
+.storia-lead{font-size:1rem;color:var(--text);line-height:1.72;margin-bottom:1rem;}
+.storia-p{font-size:.93rem;color:var(--muted);line-height:1.75;margin-bottom:.9rem;}
+.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.8rem;}
+@media(min-width:900px){.features-grid{gap:1rem;}}
+.feat-item{
+  display:flex;gap:.75rem;align-items:flex-start;
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;padding:.95rem 1rem;
+  transition:border-color .18s;
+}
+.feat-item:hover{border-color:rgba(232,82,26,.25);}
+.feat-icon{font-size:1.5rem;line-height:1;flex-shrink:0;margin-top:.05rem;}
+.feat-label{font-size:.88rem;font-weight:600;color:var(--warm);line-height:1.3;}
+.feat-desc{font-size:.76rem;color:var(--muted);margin-top:.2rem;}
+/* Stats card on the right for storia desktop */
+.storia-stat-card{
+  background:var(--card);border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;padding:1.8rem;margin-top:1.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;
+}
+@media(min-width:900px){.storia-stat-card{margin-top:0;}}
+.ss-item{text-align:center;padding:.8rem;}
+.ss-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--orange);line-height:1;}
+.ss-l{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;}
+.storia-quote{
+  margin-top:1.5rem;
+  background:linear-gradient(135deg,rgba(232,82,26,.1),rgba(232,82,26,.03));
+  border-left:3px solid var(--orange);
+  border-radius:0 12px 12px 0;
+  padding:1.2rem 1.4rem;
+}
+.storia-quote p{font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;color:var(--warm);line-height:1.65;}
+.storia-quote cite{display:block;margin-top:.6rem;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-style:normal;}
+@media(max-width:360px){
+  .hero-title{font-size:2.2rem;}
+  .pc-num{font-size:1.6rem;}
+  .tab-label{font-size:.56rem;}
+  .dl-desc,.odc-desc{display:none;}
+  .stat-n{font-size:1.35rem;}
+  .pb-num{font-size:1.1rem;}
+}
+
+/* ══════════════════════════════════════
+   LANDSCAPE PHONE
+══════════════════════════════════════ */
+@media(max-height:500px) and (orientation:landscape) and (max-width:899px){
+  .hero{min-height:100svh;}
+  .hero-content{padding:1.5rem 1.2rem;}
+  .hero-title{font-size:2.2rem;}
+  .hero-sub{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR (desktop only) -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">Pizzeria <span>Picasso</span></div>
+  <div class="sb-sub">Via Pablo Picasso 16e · Parma</div>
+  <div class="sb-nav">
+    <button class="sb-item active" id="sb-home" onclick="goTo('home')">
+      <span class="sb-icon">🏠</span> Home
+    </button>
+    <button class="sb-item" id="sb-menu" onclick="goTo('menu')">
+      <span class="sb-icon">🍕</span> Menu
+    </button>
+    <button class="sb-item sb-order" id="sb-ordina" onclick="goTo('ordina')">
+      <span class="sb-icon">🛵</span> Ordina Adesso
+    </button>
+    <button class="sb-item" id="sb-recensioni" onclick="goTo('recensioni')">
+      <span class="sb-icon">⭐</span> Recensioni
+    </button>
+    <button class="sb-item" id="sb-storia" onclick="goTo('storia')">
+      <span class="sb-icon">📖</span> La Nostra Storia
+    </button>
+    <button class="sb-item" id="sb-info" onclick="goTo('info')">
+      <span class="sb-icon">📍</span> Info &amp; Mappa
+    </button>
+  </div>
+  <div class="sb-footer">
+    <div class="sb-badge">⭐ 4.6 · Google Reviews</div>
+    <div class="sb-addr">📞 0521 174 4635<br>Mar–Dom · 11:30–14:30 &amp; 18:30–22:30</div>
+  </div>
+</nav>
+
+<!-- TOP BAR (mobile only) -->
+<div class="top-bar">
+  <div class="top-logo">Pizzeria <span>Picasso</span></div>
+  <div class="top-badge">⭐ 4.6 · Google</div>
+</div>
+
+<!-- ══════════════════════════════
+     HOME PAGE
+══════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO — full width, no .pw wrapper -->
+  <div class="hero">
+    <img class="hero-photo" id="heroPhoto"
+      src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=90&auto=format&fit=crop"
+      alt="Pizza artigianale"
+      onload="this.classList.add('ready')"
+      onerror="nextPhoto(this,1)"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge" id="heroStatus">
+        <div class="hero-dot"></div>
+        Aperto Mar–Dom · 11:30–14:30 · 18:30–22:30
+      </div>
+      <h1 class="hero-title">L'Arte<em>in un Piatto</em></h1>
+      <p class="hero-sub">Impasto a lenta lievitazione, ingredienti del territorio parmense. Ogni pizza è un'opera originale.</p>
+      <div class="hero-btns">
+        <button class="btn-order" onclick="goTo('ordina')">🛵 &nbsp;Ordina Adesso</button>
+        <a class="btn-call" href="tel:+390521174463">📞 &nbsp;+39 0521 174 4635</a>
+      </div>
+    </div>
+    <div class="photo-credit">Photo: Unsplash</div>
+  </div>
+
+  <!-- HOME BODY -->
+  <div class="home-body">
+    <div class="home-grid">
+      <!-- LEFT COLUMN -->
+      <div>
+        <!-- STATS -->
+        <div class="stats-row">
+          <div class="stat-card reveal"><div class="stat-n">4.6</div><div class="stat-l">Google ⭐</div></div>
+          <div class="stat-card reveal"><div class="stat-n">2 Turni</div><div class="stat-l">Al Giorno</div></div>
+          <div class="stat-card reveal"><div class="stat-n">€10–20</div><div class="stat-l">Prezzi</div></div>
+        </div>
+        <!-- PHONE BANNER -->
+        <div class="phone-banner reveal">
+          <div>
+            <div class="pb-label">📞 Ordina per Telefono</div>
+            <div class="pb-num">0521 174 4635</div>
+            <div class="pb-sub">Prenota · Asporto · Ritiro</div>
+          </div>
+          <a href="tel:+390521174463" class="pb-btn">📲 Chiama</a>
+        </div>
+        <!-- INFO STRIP -->
+        <div class="info-strip reveal">
+          <div class="ir">
+            <div class="ir-icon">📍</div>
+            <div style="flex:1;">
+              <div class="ir-label">Indirizzo</div>
+              <div class="ir-value">Via Pablo Picasso 16e, Parma</div>
+            </div>
+          </div>
+          <div class="ir">
+            <div class="ir-icon">🕐</div>
+            <div style="flex:1;">
+              <div class="ir-label">Orario</div>
+              <div class="ir-value"><span class="tag-open">● Aperto</span> · 11:30–14:30 · 18:30–22:30</div>
+            </div>
+          </div>
+          <div class="ir">
+            <div class="ir-icon">🛵</div>
+            <div style="flex:1;">
+              <div class="ir-label">Delivery</div>
+              <div class="ir-value">Deliveroo · Just Eat</div>
+            </div>
+          </div>
+          <div class="ir" onclick="goTo('menu')" style="cursor:pointer;">
+            <div class="ir-icon">🍕</div>
+            <div style="flex:1;">
+              <div class="ir-label">Menu</div>
+              <div class="ir-value">Classiche · Speciali · Baby · Formati</div>
+            </div>
+            <div class="ir-arrow">›</div>
+          </div>
+        </div>
+      </div>
+      <!-- RIGHT COLUMN — delivery cards -->
+      <div class="dl-wrap">
+        <div class="dl-label">Ordina Online</div>
+    <a href="https://deliveroo.it/en/menu/Bologna/parma-centro-est/pizzeria-picasso?day=today&geohash=spzqshe9yk1h&time=ASAP" target="_blank" rel="noopener" class="dl-card dc-dr reveal">
+      <div class="dl-logo">
+        <img src="data:image/png;base64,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" width="44" height="44" style="border-radius:10px;display:block;" alt="Deliveroo">
+      </div>
+      <div class="dl-info"><div class="dl-name">Deliveroo</div><div class="dl-desc">Consegna rapida · Tracciamento live</div></div>
+      <div class="dl-cta">Ordina →</div>
+    </a>
+    <a href="https://www.justeat.it/restaurants-pizzeria-picasso-parma" target="_blank" rel="noopener" class="dl-card dc-je reveal">
+      <div class="dl-logo">
+        <img src="data:image/png;base64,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" width="44" height="44" style="border-radius:10px;display:block;" alt="Just Eat">
+      </div>
+      <div class="dl-info"><div class="dl-name">Just Eat</div><div class="dl-desc">Pagamento sicuro · Storico ordini</div></div>
+      <div class="dl-cta">Ordina →</div>
+    </a>
+      </div><!-- end right column -->
+    </div><!-- end home-grid -->
+  </div><!-- end home-body -->
+
+</div><!-- end page-home -->
+
+<!-- ══════════════════════════════
+     MENU PAGE
+══════════════════════════════ -->
+<div class="page" id="page-menu">
+  <div class="page-hero">
+    <img class="page-hero-photo" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=90&auto=format&fit=crop" alt="Menu" onload="this.classList.add('ready')" onerror="this.style.display='none'"/>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="ph">
+        <h1>Il Nostro <em>Menu</em></h1>
+        <p>Ingredienti selezionati, impasto a lenta lievitazione e la creatività del territorio parmense.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cat-row">
+    <button class="cat-pill active" onclick="filterMenu('all',this)">Tutto</button>
+    <button class="cat-pill" onclick="filterMenu('classiche',this)">🍅 Classiche</button>
+    <button class="cat-pill" onclick="filterMenu('speciali',this)">⭐ Speciali</button>
+    <button class="cat-pill" onclick="filterMenu('baby',this)">👶 Baby</button>
+    <button class="cat-pill" onclick="filterMenu('formati',this)">📏 Formati</button>
+  </div>
+  <div class="menu-list">
+
+<div class="menu-grid-2">
+    <div class="msec" data-cat="classiche">
+      <div class="msec-title">🍅 Classiche</div>
+      <div class="mitem"><div class="memoji">🍅</div><div class="minfo"><div class="mnrow"><span class="mn">Margherita</span><span class="mbadge">Bestseller</span></div><div class="md">Pomodoro San Marzano, mozzarella fior di latte, basilico fresco</div></div><div class="mprice">da €8</div></div>
+      <div class="mitem"><div class="memoji">🧄</div><div class="minfo"><div class="mnrow"><span class="mn">Marinara</span></div><div class="md">Pomodoro, aglio, origano, olio extravergine d'oliva</div></div><div class="mprice">da €7</div></div>
+      <div class="mitem"><div class="memoji">🍄</div><div class="minfo"><div class="mnrow"><span class="mn">Boscaiola</span></div><div class="md">Funghi porcini, mozzarella, salsiccia, rosmarino</div></div><div class="mprice">da €10</div></div>
+      <div class="mitem"><div class="memoji">🫒</div><div class="minfo"><div class="mnrow"><span class="mn">Capricciosa</span></div><div class="md">Mozzarella, prosciutto, funghi, olive, carciofi</div></div><div class="mprice">da €11</div></div>
+      <div class="mitem"><div class="memoji">🔥</div><div class="minfo"><div class="mnrow"><span class="mn">Diavola</span></div><div class="md">Salame piccante, mozzarella, pomodoro, peperoncino</div></div><div class="mprice">da €10</div></div>
+    </div>
+
+    <div class="msec" data-cat="speciali">
+      <div class="msec-title">⭐ Speciali della Casa</div>
+      <div class="mitem"><div class="memoji">🟢</div><div class="minfo"><div class="mnrow"><span class="mn">La Damigella</span><span class="mbadge">Must Try</span></div><div class="md">Crema di pistacchio, fior di latte, mortadella, granella di pistacchio</div></div><div class="mprice">da €13</div></div>
+      <div class="mitem"><div class="memoji">🥩</div><div class="minfo"><div class="mnrow"><span class="mn">Prosciutto di Parma</span><span class="mbadge">DOP</span></div><div class="md">Prosciutto di Parma DOP, mozzarella, rucola, Parmigiano Reggiano</div></div><div class="mprice">da €14</div></div>
+      <div class="mitem"><div class="memoji">🍄</div><div class="minfo"><div class="mnrow"><span class="mn">Tartufo &amp; Crema</span><span class="mbadge">Premium</span></div><div class="md">Crema al tartufo, mozzarella, funghi champignon, olio al tartufo nero</div></div><div class="mprice">da €15</div></div>
+    </div>
+
+    <div class="msec" data-cat="baby">
+      <div class="msec-title">👶 Pizze Baby – Per i Più Piccoli</div>
+      <div class="mitem"><div class="memoji">🍕</div><div class="minfo"><div class="mnrow"><span class="mn">Baby Margherita</span></div><div class="md">La classica in formato piccolo, impasto leggero e ingredienti genuini</div></div><div class="mprice">da €5</div></div>
+      <div class="mitem"><div class="memoji">🧀</div><div class="minfo"><div class="mnrow"><span class="mn">Baby Filante</span></div><div class="md">Doppia mozzarella, pomodoro delicato</div></div><div class="mprice">da €5</div></div>
+      <div class="mitem"><div class="memoji">🌭</div><div class="minfo"><div class="mnrow"><span class="mn">Baby Wurstel</span></div><div class="md">Wurstel, mozzarella — il preferito dei piccoli artisti di Parma</div></div><div class="mprice">da €6</div></div>
+    </div>
+
+    <div class="msec" data-cat="formati">
+      <div class="msec-title">📏 Formati Speciali</div>
+      <div class="mitem"><div class="memoji">📏</div><div class="minfo"><div class="mnrow"><span class="mn">Mezzo Metro</span><span class="mbadge">Da Condividere</span></div><div class="md">50 cm di bontà da dividere in compagnia</div></div><div class="mprice">da €18</div></div>
+      <div class="mitem"><div class="memoji">🪶</div><div class="minfo"><div class="mnrow"><span class="mn">Tirata – Extra Thin</span></div><div class="md">Impasto ultrasottile, croccante e leggero in ogni morso</div></div><div class="mprice">+€1.50</div></div>
+    </div>
+
+  </div>
+
+  <div style="padding:0 1.4rem 2rem;">
+    <div class="phone-banner reveal">
+      <div>
+        <div class="pb-label">Ordina per Telefono</div>
+        <div class="pb-num">0521 174 4635</div>
+        <div class="pb-sub">Mar–Dom · 11:30–14:30 e 18:30–22:30</div>
+      </div>
+      <a href="tel:+390521174463" class="pb-btn">📲 Chiama</a>
+    </div>
+  </div></div><!-- end menu-grid-2 -->
+</div>
+
+<!-- ══════════════════════════════
+     ORDER PAGE
+══════════════════════════════ -->
+<div class="page" id="page-ordina">
+  <div class="page-hero">
+    <img class="page-hero-photo" src="https://images.unsplash.com/photo-1526367790999-0150786686a2?w=1200&q=90&auto=format&fit=crop" alt="Ordina" onload="this.classList.add('ready')" onerror="this.style.display='none'"/>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="ord-hero">
+        <h1>Ordina <em>Adesso</em></h1>
+        <p>Scegli come ricevere la tua pizza: chiama direttamente oppure usa le nostre piattaforme partner.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ord-layout"><div class="ord-sec">
+
+    <div class="ord-label">📞 Chiama Direttamente</div>
+    <div class="phone-card reveal">
+      <div class="pc-icon">📞</div>
+      <div class="pc-label">Numero Diretto della Pizzeria</div>
+      <div class="pc-num">+39 0521 174 4635</div>
+      <div class="pc-sub">Ordina per asporto o ritiro direttamente.<br>Mar–Dom · 11:30–14:30 e 18:30–22:30</div>
+      <a href="tel:+390521174463" class="pc-btn">📲 &nbsp;Chiama Adesso</a>
+    </div>
+
+    <div class="divider"></div>
+    <div class="ord-label">🛵 Ordina Online</div>
+
+    <a href="https://deliveroo.it/en/menu/Bologna/parma-centro-est/pizzeria-picasso?day=today&geohash=spzqshe9yk1h&time=ASAP" target="_blank" rel="noopener" class="odc odc-dr reveal">
+      <div class="odc-logo">
+        <img src="data:image/png;base64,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" width="44" height="44" style="border-radius:10px;display:block;" alt="Deliveroo">
+      </div>
+      <div class="odc-info"><div class="odc-name">Deliveroo</div><div class="odc-desc">Apre la nostra pagina · Consegna live</div></div>
+      <div class="odc-cta">Ordina →</div>
+    </a>
+    <a href="https://www.justeat.it/restaurants-pizzeria-picasso-parma" target="_blank" rel="noopener" class="odc odc-je reveal">
+      <div class="odc-logo">
+        <img src="data:image/png;base64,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" width="44" height="44" style="border-radius:10px;display:block;" alt="Just Eat">
+      </div>
+      <div class="odc-info"><div class="odc-name">Just Eat</div><div class="odc-desc">Apre la nostra pagina · Pagamento sicuro</div></div>
+      <div class="odc-cta">Ordina →</div>
+    </a>
+
+    <div class="divider"></div>
+    <div class="ord-label">🕐 Orari di Apertura</div>
+    <div class="icard">
+      <div class="irow"><span class="irow-l">Lunedì</span><span class="irow-r" style="color:var(--red);">❌ Chiuso</span></div>
+      <div class="irow"><span class="irow-l">Mar–Dom (pranzo)</span><span class="irow-r open">11:30 – 14:30</span></div>
+      <div class="irow"><span class="irow-l">Mar–Dom (cena)</span><span class="irow-r open">18:30 – 22:30</span></div>
+      <div class="irow"><span class="irow-l">Asporto / Ritiro</span><span class="irow-r">✅ Disponibile</span></div>
+      <div class="irow"><span class="irow-l">Consegna a Domicilio</span><span class="irow-r">✅ Disponibile</span></div>
+    </div>
+
+</div></div><!-- end ord-layout -->
+</div>
+
+<!-- ══════════════════════════════
+     REVIEWS PAGE
+══════════════════════════════ -->
+<div class="page" id="page-recensioni">
+  <div class="page-hero">
+    <img class="page-hero-photo" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&q=90&auto=format&fit=crop" alt="Recensioni" onload="this.classList.add('ready')" onerror="this.style.display='none'"/>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+  <div class="rat-hero">
+    <div class="rat-score">4.6</div>
+    <div class="rat-right">
+      <h2>Cosa Dicono<br>i Nostri Clienti</h2>
+      <div class="rat-stars">★★★★★</div>
+      <div class="rat-count">Su Google · ~22 recensioni</div>
+    </div>
+  </div>
+    </div>
+  </div>
+  <div class="tags-row">
+    <div class="rtag">😊 Staff Cordiale</div>
+    <div class="rtag">⚡ Servizio Rapido</div>
+    <div class="rtag">💰 Ottimo Prezzo</div>
+    <div class="rtag">👶 Family Friendly</div>
+    <div class="rtag">🍕 Impasto Leggero</div>
+  </div>
+  <div class="divider"></div>
+  <div class="reviews-wrap"><div class="reviews-grid">
+  <div class="rcard reveal">
+    <div class="rc-head"><div class="rc-author">Matteo Trainito</div><div class="rc-stars">★★★★★</div></div>
+    <div class="rc-text">"Il personale è molto cordiale. Non ho mai avuto un'esperienza così positiva con il personale di una pizzeria da asporto. Ordinerò sicuramente in consegna per provare anche quel servizio. Complimenti!"</div>
+  </div>
+  <div class="rcard reveal">
+    <div class="rc-head"><div class="rc-author">Giada Bertini</div><div class="rc-stars">★★★★☆</div></div>
+    <div class="rc-text">"Buona pizza e servizio gentile. Asporto rapido e ambiente accogliente. Un posto affidabile per una serata in famiglia."</div>
+  </div>
+  <div class="rcard reveal">
+    <div class="rc-head"><div class="rc-author">Cliente Google</div><div class="rc-stars">★★★★★</div></div>
+    <div class="rc-text">"Pizza buonissima e ottimo rapporto qualità-prezzo. L'impasto è leggero e gli ingredienti sembrano freschi. La Damigella al pistacchio è assolutamente da provare."</div>
+  </div>
+  <div class="rcard reveal">
+    <div class="rc-head"><div class="rc-author">Cliente Google</div><div class="rc-stars">★★★★☆</div></div>
+    <div class="rc-text">"Piccola pizzeria da asporto ma la qualità è ottima. Il personale è gentile e il servizio è rapido. Perfetta per una pizza veloce senza rinunciare alla qualità."</div>
+  </div>
+  <div class="rcard reveal">
+    <div class="rc-head"><div class="rc-author">Cliente Google</div><div class="rc-stars">★★★★★</div></div>
+    <div class="rc-text">"Una delle migliori pizze da asporto della zona. Le opzioni Baby Pizza sono fantastiche per i bambini — ottima varietà e porzioni perfette."</div>
+  </div>
+  <div class="rcard reveal">
+    <div class="rc-head"><div class="rc-author">Cliente Famiglia</div><div class="rc-stars">★★★★★</div></div>
+    <div class="rc-text">"Ingredienti di qualità come la crema di pistacchio. Il Mezzo Metro è perfetto per condividere. Ci torniamo ogni settimana!"</div>
+  </div>
+  </div></div><!-- end reviews-grid/wrap -->
+  <div style="height:1rem;"></div>
+</div>
+
+<!-- ══════════════════════════════
+     INFO PAGE
+══════════════════════════════ -->
+<div class="page" id="page-info">
+  <div class="page-hero">
+    <img class="page-hero-photo" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=90&auto=format&fit=crop" alt="Info" onload="this.classList.add('ready')" onerror="this.style.display='none'"/>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="ph">
+        <h1>Dove <em>Siamo</em></h1>
+        <p>Tutte le informazioni per trovarci e contattarci.</p>
+      </div>
+    </div>
+  </div>
+  <div class="ip"><div class="info-layout">
+
+    <div class="map-card reveal">
+      <div class="map-inner">
+        <div class="map-emoji">📍</div>
+        <div class="map-addr">Via Pablo Picasso 16e<br>43123 Parma (PR)</div>
+      </div>
+      <a href="https://maps.google.com/?q=Via+Pablo+Picasso+16e+43123+Parma+Italy" target="_blank" class="map-btn">🗺️ &nbsp;Apri su Google Maps &nbsp;→</a>
+    </div>
+
+    <div class="phone-card reveal">
+      <div class="pc-icon">📞</div>
+      <div class="pc-label">Chiama per Ordinare</div>
+      <div class="pc-num">+39 0521 174 4635</div>
+      <div class="pc-sub">Disponibile ogni sera · Asporto e ritiro diretto.</div>
+      <a href="tel:+390521174463" class="pc-btn">📲 &nbsp;Chiama Adesso</a>
+    </div>
+
+    <div class="icard reveal">
+      <div class="icard-head"><span class="icard-icon">🕐</span><span class="icard-title">Orari di Apertura</span></div>
+      <div class="irow"><span class="irow-l">Lunedì</span><span class="irow-r" style="color:var(--red);">❌ Chiuso</span></div>
+      <div class="irow"><span class="irow-l">Martedì</span><span class="irow-r open">11:30–14:30 · 18:30–22:30</span></div>
+      <div class="irow"><span class="irow-l">Mercoledì</span><span class="irow-r open">11:30–14:30 · 18:30–22:30</span></div>
+      <div class="irow"><span class="irow-l">Giovedì</span><span class="irow-r open">11:30–14:30 · 18:30–22:30</span></div>
+      <div class="irow"><span class="irow-l">Venerdì</span><span class="irow-r open">11:30–14:30 · 18:30–22:30</span></div>
+      <div class="irow"><span class="irow-l">Sabato</span><span class="irow-r open">11:30–14:30 · 18:30–22:30</span></div>
+      <div class="irow"><span class="irow-l">Domenica</span><span class="irow-r open">11:30–14:30 · 18:30–22:30</span></div>
+    </div>
+
+    <div class="icard reveal">
+      <div class="icard-head"><span class="icard-icon">🛵</span><span class="icard-title">Servizi</span></div>
+      <div class="irow"><span class="irow-l">Asporto</span><span class="irow-r">✅ Disponibile</span></div>
+      <div class="irow"><span class="irow-l">Consegna a Domicilio</span><span class="irow-r">✅ Disponibile</span></div>
+      <div class="irow"><span class="irow-l">Fascia Prezzi</span><span class="irow-r">€10 – €20</span></div>
+      <div class="irow"><span class="irow-l">Pizza Baby</span><span class="irow-r">✅ Disponibile</span></div>
+      <div class="irow"><span class="irow-l">Mezzo Metro</span><span class="irow-r">✅ Disponibile</span></div>
+    </div>
+
+    <div class="dl-label" style="margin-bottom:.8rem;">Piattaforme Delivery</div>
+    <div class="soc-row reveal">
+      <a href="https://deliveroo.it/en/menu/Bologna/parma-centro-est/pizzeria-picasso?day=today&geohash=spzqshe9yk1h&time=ASAP" target="_blank" class="soc-btn">
+        <img src="data:image/png;base64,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" width="40" height="40" style="border-radius:9px;display:block;" alt="Deliveroo">
+        Deliveroo
+      </a>
+      <a href="https://www.justeat.it/restaurants-pizzeria-picasso-parma" target="_blank" class="soc-btn">
+        <img src="data:image/png;base64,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" width="40" height="40" style="border-radius:9px;display:block;" alt="Just Eat">
+        Just Eat
+      </a>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════
+     STORIA PAGE
+══════════════════════════════ -->
+<div class="page" id="page-storia">
+  <div class="page-hero">
+    <img class="page-hero-photo" src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=1200&q=90&auto=format&fit=crop" alt="La Nostra Storia" onload="this.classList.add('ready')" onerror="this.style.display='none'"/>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="ph">
+        <h1>La Nostra <em>Storia</em></h1>
+        <p>La passione dietro ogni pizza, ogni giorno.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="storia-body">
+    <div class="storia-layout">
+
+      <!-- LEFT: text content -->
+      <div>
+        <div class="storia-eyebrow">La Nostra Storia</div>
+        <h2 class="storia-h2">La Passione<em>Dietro il Nome</em></h2>
+
+        <p class="storia-lead">Situata nella via che ne condivide il nome, Pizzeria Picasso nasce da un'idea semplice: fare una buona pizza è una forma d'arte.</p>
+
+        <p class="storia-p">Proprio come un pittore sceglie i suoi colori, noi selezioniamo accuratamente i nostri ingredienti — dalla cremosità della mozzarella al rosso vibrante dei pomodori italiani maturati al sole.</p>
+
+        <p class="storia-p">Rispettiamo le regole della classica pizza italiana: impasto a lenta lievitazione per garantire leggerezza e digeribilità, e una cottura ad alta temperatura per una crosta dorata perfetta. Ma amiamo anche sperimentare, con il Pistacchio e Mortadella, le specialità con il vero Prosciutto di Parma, e le nostre celebri Pizze Baby.</p>
+
+        <div class="storia-quote">
+          <p>"Fare una buona pizza è una forma d'arte — ogni ingrediente è scelto con la stessa cura con cui un pittore sceglie i propri colori."</p>
+          <cite>— Pizzeria Picasso, Parma</cite>
+        </div>
+
+        <div class="features-grid">
+          <div class="feat-item">
+            <span class="feat-icon">🌾</span>
+            <div>
+              <div class="feat-label">Impasto Lenta Lievitazione</div>
+              <div class="feat-desc">Leggero e digeribile</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">🔥</span>
+            <div>
+              <div class="feat-label">Cottura ad Alta Temperatura</div>
+              <div class="feat-desc">Crosta dorata perfetta</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">👶</span>
+            <div>
+              <div class="feat-label">Pizze Baby</div>
+              <div class="feat-desc">Per i piccoli artisti</div>
+            </div>
+          </div>
+          <div class="feat-item">
+            <span class="feat-icon">📍</span>
+            <div>
+              <div class="feat-label">Nel Cuore di Parma Est</div>
+              <div class="feat-desc">Parte della comunità</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: stats + CTA -->
+      <div>
+        <div class="storia-stat-card reveal">
+          <div class="ss-item"><div class="ss-n">4.6</div><div class="ss-l">Google ⭐</div></div>
+          <div class="ss-item"><div class="ss-n">2</div><div class="ss-l">Turni/Giorno</div></div>
+          <div class="ss-item"><div class="ss-n">€10–20</div><div class="ss-l">Prezzi</div></div>
+          <div class="ss-item"><div class="ss-n">3+</div><div class="ss-l">Piattaforme</div></div>
+        </div>
+
+        <div class="phone-banner reveal" style="margin:1rem 0 0;">
+          <div>
+            <div class="pb-label">📞 Vieni a Trovarci</div>
+            <div class="pb-num">0521 174 4635</div>
+            <div class="pb-sub">Via Pablo Picasso 16e · Parma</div>
+          </div>
+          <a href="tel:+390521174463" class="pb-btn">📲 Chiama</a>
+        </div>
+
+        <div class="icard reveal" style="margin-top:1rem;">
+          <div class="icard-head"><span class="icard-icon">📍</span><span class="icard-title">Dove Siamo</span></div>
+          <div class="irow"><span class="irow-l">Indirizzo</span><span class="irow-r">Via Pablo Picasso 16e</span></div>
+          <div class="irow"><span class="irow-l">Città</span><span class="irow-r">43123 Parma (PR)</span></div>
+          <div class="irow"><span class="irow-l">Pranzo</span><span class="irow-r open">11:30 – 14:30</span></div>
+          <div class="irow"><span class="irow-l">Cena</span><span class="irow-r open">18:30 – 22:30</span></div>
+          <div class="irow"><span class="irow-l">Lunedì</span><span class="irow-r" style="color:var(--red);">Chiuso</span></div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <button class="btn-order" onclick="goTo('menu')" style="max-width:100%;">🍕 &nbsp;Scopri il Menu</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     BOTTOM TAB BAR
+══════════════════════════════ -->
+<nav class="tab-bar">
+  <button class="tab-item active" id="tab-home"       onclick="goTo('home')">       <span class="tab-icon">🏠</span><span class="tab-label">Home</span></button>
+  <button class="tab-item"        id="tab-menu"       onclick="goTo('menu')">       <span class="tab-icon">🍕</span><span class="tab-label">Menu</span></button>
+  <button class="tab-item tab-order" id="tab-ordina"  onclick="goTo('ordina')">     <span class="tab-icon">🛵</span><span class="tab-label">Ordina</span></button>
+  <button class="tab-item"        id="tab-recensioni" onclick="goTo('recensioni')"> <span class="tab-icon">⭐</span><span class="tab-label">Recensioni</span></button>
+  <button class="tab-item"        id="tab-storia"     onclick="goTo('storia')">     <span class="tab-icon">📖</span><span class="tab-label">Storia</span></button>
+  <button class="tab-item"        id="tab-info"       onclick="goTo('info')">       <span class="tab-icon">📍</span><span class="tab-label">Info</span></button>
+</nav>
+
+<script>
+/* ── PHOTO FALLBACK ── */
+const PHOTOS = [
+  'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000&q=90&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1000&q=90&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1000&q=90&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1555072956-7758afb20e8f?w=1000&q=90&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1601924582970-9238bcb495d9?w=1000&q=90&auto=format&fit=crop',
+  'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=1000&q=90&auto=format&fit=crop'
+];
+function nextPhoto(img, idx) {
+  if (idx < PHOTOS.length) {
+    img.onerror = () => nextPhoto(img, idx + 1);
+    img.src = PHOTOS[idx];
+  } else {
+    img.style.display = 'none';
+  }
+}
+
+/* ── PAGE NAVIGATION ── */
+function goTo(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const tab = document.getElementById('tab-' + name);
+  if (tab) tab.classList.add('active');
+  const sb = document.getElementById('sb-' + name);
+  if (sb) sb.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  setTimeout(reveals, 80);
+}
+
+/* ── MENU FILTER ── */
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.msec').forEach(s => {
+    s.style.display = (cat === 'all' || s.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+/* ── SCROLL REVEAL ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+
+function reveals() {
+  // Force all elements in the current active page to be visible immediately
+  const activePage = document.querySelector('.page.active');
+  if (activePage) {
+    activePage.querySelectorAll('.reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  }
+  // Also handle any other reveals via observer
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight + 40) el.classList.add('visible');
+    else ro.observe(el);
+  });
+}
+
+/* ── LIVE OPEN / CLOSED STATUS ── */
+function updateStatus() {
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes();
+  const lunch = (h > 11 || (h === 11 && m >= 30)) && (h < 14 || (h === 14 && m <= 30));
+  const dinner = (h > 18 || (h === 18 && m >= 30)) && (h < 22 || (h === 22 && m <= 30));
+  const open = (lunch || dinner) && now.getDay() !== 1;
+  const el = document.getElementById('heroStatus');
+  if (!el) return;
+  if (open) {
+    el.innerHTML = '<div class="hero-dot"></div> ' + (lunch ? 'Aperto · Pranzo fino alle 14:30' : 'Aperto · Cena fino alle 22:30');
+    el.style.cssText = 'background:rgba(0,204,153,.12);border-color:rgba(0,204,153,.3);color:var(--green);';
+  } else {
+    el.innerHTML = '⏰ &nbsp;Apre alle 11:30 · Mar–Dom';
+    el.style.cssText = 'background:rgba(232,82,26,.1);border-color:rgba(232,82,26,.28);color:var(--orange);';
+  }
+}
+
+updateStatus();
+// Force all reveals visible immediately on load
+document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+reveals();
+</script>
+</body>
+</html>
